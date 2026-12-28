@@ -26,14 +26,14 @@ const DB={docs:{},ref:null,listo:false,sucio:{},ocupado:{},t:{},
   this.ocupado[n]=0;if(this.sucio[n])this.t[n]=setTimeout(()=>this.envia(n),ok?900:15000)}
 };
 const nube=t=>{$('#nube').textContent=t};
-const PUB={noticias:[],mercado:null,radar:null,estado:'carga'};
+const PUB={noticias:[],mercado:null,radar:null,senales:null,estado:'carga'};
 async function conecta(alCambiar){
  const c=window.claude;if(!c?.use){PUB.estado='sin';alCambiar('pub');return}
  const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
  if(!db){PUB.estado='sin';alCambiar('pub');return}
  const falla=()=>{if(PUB.estado==='carga'){PUB.estado='sin';alCambiar('pub')}};
  db.collection('noticias').orderBy('fecha','desc').limit(14).onSnapshot(s=>{if(!s.docs.length&&s.metadata?.fromCache)return;PUB.noticias=s.docs.map(d=>d.data());PUB.estado='ok';alCambiar('pub')},falla);
- for(const n of['mercado','radar'])db.doc(n+'/actual').onSnapshot(s=>{if(s.exists){PUB[n]=s.data();alCambiar('pub')}},()=>{});
+ for(const n of['mercado','radar','senales'])db.doc(n+'/actual').onSnapshot(s=>{if(s.exists){PUB[n]=s.data();alCambiar('pub')}},()=>{});
  setTimeout(falla,10000);
  const id=user&&await user.id();if(!id)return;
  DB.ref=db.collection('data/users/'+id);

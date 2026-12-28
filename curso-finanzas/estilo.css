@@ -65,3 +65,6 @@ summary small{font-weight:400}
 .tira{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;max-width:380px;margin-bottom:14px}.tira i{aspect-ratio:1.5;border-radius:9px;background:var(--linea)}.tira .y{background:var(--ok)}.tira .n{background:var(--acc)}
 blockquote{margin:0 0 16px;font-size:20px;line-height:1.5;overflow-wrap:anywhere}
 .op small{font-weight:400}
+.rango{position:relative;height:12px;border-radius:6px;background:var(--linea);margin:14px 0 6px}.rango i{position:absolute;top:-6px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--azul);border:3px solid var(--card)}
+.aviso{margin-top:24px;padding-top:20px;border-top:2px solid var(--ink)}
+.soft .fb{background:var(--card)}
