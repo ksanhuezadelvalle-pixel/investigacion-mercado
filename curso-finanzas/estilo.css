@@ -70,3 +70,5 @@ blockquote{margin:0 0 16px;font-size:20px;line-height:1.5;overflow-wrap:anywhere
 .soft .fb{background:var(--card)}
 @media(max-width:600px){.lista .n2{font-size:21px}}
 .num.mes{display:block;font-size:clamp(27px,5vw,44px);white-space:nowrap;line-height:1.15}
+.norte{display:flex;gap:14px;align-items:center;background:var(--card)}.norte[aria-pressed=true]{border-width:3px;border-color:var(--ok)}.marcaok{flex:none;width:30px;height:30px;border:2px solid var(--ink);border-radius:8px;display:grid;place-items:center;font-weight:800}.norte[aria-pressed=true] .marcaok{background:var(--ok);color:var(--bg);border-color:var(--ok)}
+.ruta{padding-left:1.4em;margin:0 0 12px}.ruta li{margin:4px 0}

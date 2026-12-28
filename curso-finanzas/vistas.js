@@ -37,7 +37,7 @@ V.hoy=()=>{if(!norte())return eligeNorte()+`<section class="band soft" id="notic
  ${miMes()?`<section class="band">${miMes()}</section>`:""}
  ${c.ing?`<section class="band soft">${consejoHTML()}</section>`:""}
  <section class="band">${retoHTML()}</section>
- <section class="band soft"><p>Tu norte: <b>${norte()[1]}</b>. ${norte()[2]}. <button class="link" data-a="cambianorte">Cambiar</button></p><div class="cols"><div><h2>Tu próxima jugada</h2>${x?`<h3>${x[0]}</h3><p>${esc(x[2])}</p><a class="boton pri" href="${x[3]}">Ir a hacerlo</a>`:'<p>Completaste todas las jugadas. Ahora toca mantener el ritmo y revisar una vez al mes.</p>'}${c.ing?' <a class="boton" href="#plan" style="margin-top:8px">Ver mi estrategia</a>':''}</div>
+ <section class="band soft">${nortesHTML()}<div class="cols"><div><h2>Tu próxima jugada</h2>${x?`<h3>${x[0]}</h3><p>${esc(x[2])}</p><a class="boton pri" href="${x[3]}">Ir a hacerlo</a>`:'<p>Completaste todas las jugadas. Ahora toca mantener el ritmo y revisar una vez al mes.</p>'}${c.ing?' <a class="boton" href="#plan" style="margin-top:8px">Ver mi estrategia</a>':''}</div>
  <div><h2>Tu próxima lección</h2>${s?`<h3>${MUNDOS[s[0]].l[s[1]].n}</h3><p>4 minutos, con un ejercicio al final.</p><a class="boton" href="#leccion-${s[0]+1}-${s[1]+1}">Empezar</a>`:'<p>Terminaste el curso. Puedes repasar cualquier lección o jugar otra partida.</p>'}</div>${pendientes().length?`<div><h2>Repaso rápido</h2><h3>${pendientes().length} ${pendientes().length===1?'pregunta te espera':'preguntas te esperan'}</h3><p>Dos minutos para que lo aprendido no se borre.</p><a class="boton" href="#repaso">Repasar</a></div>`:''}</div></section>
  <section class="band" id="noticias">${noticias()}</section>`};
 
