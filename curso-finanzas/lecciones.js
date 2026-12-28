@@ -233,7 +233,33 @@ const MUNDOS = [
   {t:'w',h:'Agenda la primera',p:'Elige un día fácil de recordar.',f:[['cita','Mi cita será…','Ej.: primer domingo del mes, 11:00'],['premio','Mi premio será…','Ej.: helado']]},
   {t:'i',h:'Cuando se te olvide (va a pasar)',p:'<p>Vas a soltar el sistema una semana, un mes o tres. Es normal y no borra lo que avanzaste.</p><p>Regla de regreso: <b>no te pongas al día con todo</b>. Mira el saldo, haz una sola cosa y listo. Ya volviste.</p>'},
   {t:'q',q:'Llevas 2 meses sin mirar tus cuentas. ¿Qué haces?',o:['Abro el saldo y hago una sola cosa','Reconstruyo los 2 meses completos','Empiezo de cero en enero'],r:0,w:'Volver pequeño y volver hoy. Con eso el sistema sigue contigo.'}],
-  m:['Crea el evento mensual repetido en tu calendario.',3]}]}
+  m:['Crea el evento mensual repetido en tu calendario.',3]}]},
+
+{ n:'Marketing para ganar más', premio:'megafono', pn:'Megáfono de vendedor', libros:'La imaginación del marketing (Levitt) · Competing Against Luck (Christensen) · Estrategia competitiva (Porter)', l:[
+ { n:'Nadie quiere un taladro', c:[
+  {t:'i',h:'Compran el agujero en la pared',p:'<p>Theodore Levitt, profesor de Harvard, popularizó esta idea: la gente no quiere un taladro de un cuarto de pulgada, quiere <b>un agujero de un cuarto de pulgada</b>.</p><p>Tu servicio es el taladro. ¿Cuál es el agujero?</p>'},
+  {t:'i',h:'El trabajo por hacer',p:'<p>Clayton Christensen contaba el caso de una cadena que vendía muchos batidos en la mañana. Los compradores los <b>“contrataban”</b> para un viaje largo y aburrido en auto.</p><p>Su competencia no era otro batido: era un plátano, una dona o el aburrimiento.</p>'},
+  {t:'sort',h:'¿Producto o resultado?',cats:['Producto','Resultado'],it:[['Clases de inglés online',0,'Dice qué es, no qué cambia.'],['Pasar tu entrevista en inglés en 6 semanas',1,'Persona, cambio y plazo.'],['Planilla de gastos',0,'¿Y para qué la querría?'],['Saber en 2 minutos si llegas a fin de mes',1,'Ese es el alivio que compran.']]},
+  {t:'q',q:'¿Contra quién compite un paseador de perros?',o:['Solo contra otros paseadores','También contra “lo paseo yo, apurado y con culpa”','Contra las tiendas de mascotas'],r:1,w:'La alternativa más fuerte suele ser que la persona lo resuelva sola o no haga nada.'}],
+  m:['Pregúntale a alguien: “¿Qué te hizo buscar una solución justo ese día?”',5]},
+ { n:'Ser para alguien', c:[
+  {t:'i',h:'Elegir es dejar gente afuera',p:'<p>Michael Porter, también de Harvard, insiste en que la estrategia consiste en <b>elegir qué no hacer</b>.</p><p>“Hago diseño para todos” se olvida. “Menús para cafeterías que abren este mes” se recuerda y se recomienda.</p>'},
+  {t:'i',h:'Tres formas de ganar',p:'<p>Porter describe: <b>costo</b> más bajo, <b>diferencia</b> valiosa o <b>foco</b> en un grupo.</p><p>Si partes solo, competir por ser el más barato es casi siempre una trampa. Parte por foco y diferencia.</p>'},
+  {t:'mito',h:'¿Buena diferencia?',vf:['Débil','Fuerte'],it:[['“Calidad y buen servicio”',0,'Todos lo dicen, nadie lo puede comprobar.'],['“Arreglo tu notebook en 24 horas o no pagas”',1,'Concreta, comprobable y le quita riesgo.'],['“Soy el más barato”',0,'Dura hasta que llegue otro más barato.']]},
+  {t:'q',q:'¿Con quién partes?',o:['Con todos, para no perder ventas','Con quienes tienen más seguidores','Con un grupo pequeño que tiene el problema con urgencia y puede pagarlo'],r:2,w:'Un grupo chico y con urgencia te enseña rápido y se recomienda entre sí.'}],
+  m:['Completa la primera parte del Estudio de oferta: cliente y problema.',6]},
+ { n:'Precio: lo que vale el cambio', c:[
+  {t:'i',h:'El costo es el piso, el valor es el techo',p:'<p>El costo te dice bajo cuánto <b>no</b> puedes vender. El valor para el cliente te dice hasta dónde podría pagar.</p><p>Si tu ayuda le ahorra {200} al mes, cobrar {60} una vez es barato, aunque te tome dos horas.</p>'},
+  {t:'i',h:'Tres opciones',p:'<p>Ofrecer <b>básica, completa y premium</b> cambia la pregunta de “¿compro?” a “¿cuál compro?”.</p><p>Hazlo honesto: las tres deben ser buenas y la diferencia, clara. Una opción falsa para empujar a otra rompe la confianza.</p>'},
+  {t:'calc',id:'negocio',h:'Mira el margen antes del descuento',p:'Baja el precio 20% y fíjate cuánto cae la ganancia.'},
+  {t:'q',q:'Vendes en {20} y ganas {8}. Das 20% de descuento. ¿Cuánto cae tu ganancia?',o:['20%','50%','8%'],r:1,w:'El precio baja {4}, a {16}. Tu ganancia pasa de {8} a {4}: la mitad.'}],
+  m:['Escribe tres versiones de tu servicio con precio.',8]},
+ { n:'Que te crean y respondan', c:[
+  {t:'i',h:'Problema, cambio, prueba, paso',p:'<p>Un mensaje que funciona cabe en cuatro frases:</p><p><b>1.</b> El problema con sus palabras.<br><b>2.</b> El cambio que logras.<br><b>3.</b> Una prueba verdadera.<br><b>4.</b> Un solo paso siguiente.</p>'},
+  {t:'orden',h:'Ordena este mensaje',p:'Toca en el orden correcto.',it:['¿El domingo se te va cocinando?','Te dejo 5 almuerzos listos','Mira los de esta semana, foto real','Responde “menú” y te lo envío']},
+  {t:'i',h:'Mide el embudo, no los likes',p:'<p>Cuenta tres cosas: <b>cuántos hablaron contigo</b>, <b>cuántos mostraron interés</b> y <b>cuántos pagaron</b>.</p><p>Arregla el paso donde más se pierde gente. Meterle publicidad a un embudo roto solo lo rompe más caro.</p>'},
+  {t:'q',q:'De 20 personas, 12 se interesan y 0 pagan. ¿Qué revisas?',o:['Confianza, claridad y riesgo de la oferta','El color del logo','Hablarle a más gente igual'],r:0,w:'El interés existe. Algo frena el pago: pregúntales directamente qué fue.'}],
+  m:['Envía tu mensaje de 4 frases a 3 personas que podrían necesitarlo.',10]}]}
 ];
 
 const LIBROS = [
@@ -255,7 +281,10 @@ const LIBROS = [
 ['Un paseo aleatorio por Wall Street','Burton Malkiel','1973','Adivinar el mercado casi nunca funciona.','Parte técnica: puedes saltarla.',8],
 ['El cuadrante del flujo de dinero','Robert Kiyosaki','1998','Cuatro formas de generar ingresos.','Mira en menos a los empleados sin mucha razón.',10],
 ['100 € startup','Chris Guillebeau','2012','Vende pequeño y rápido antes de construir.','Cuenta sobre todo casos exitosos.',10],
-['El camino simple hacia la riqueza','JL Collins','2016','Gasta menos de lo que ganas, invierte simple, evita deudas.','Enfocado en Estados Unidos.',11]
+['El camino simple hacia la riqueza','JL Collins','2016','Gasta menos de lo que ganas, invierte simple, evita deudas.','Enfocado en Estados Unidos.',11],
+['La imaginación del marketing','Theodore Levitt','1983','La gente compra resultados, no productos.','Ejemplos de otra época; la idea sigue vigente.',12],
+['Competing Against Luck','Clayton Christensen y otros','2016','Descubre el trabajo para el que te contratan.','Los casos se eligen porque calzan con la teoría.',12],
+['Estrategia competitiva','Michael Porter','1980','Elige dónde competir y qué no hacer.','Denso y pensado para empresas grandes.',12]
 ];
 
 const GLOSARIO = [

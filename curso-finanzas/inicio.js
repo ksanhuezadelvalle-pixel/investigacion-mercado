@@ -4,14 +4,16 @@ function render(){if(vista==='leccion')return;$('#app').innerHTML=V[vista]();
  if(vista==='dinero'&&$('#sal-deudas'))activaCalc('deudas',$('#app'));
  if(vista==='invertir')pintaMezcla();
  if(vista==='plan')pintaPlan();
+ if(vista==='estudio')pintaEstudio();
  if(vista==='futuro'){pintaFuturo();['libertad','minimo','inflacion'].forEach(i=>activaCalc(i,$('#app')))}}
 function ruta(p=0){const h=location.hash.slice(1),m=h.match(/^leccion-(\d+)-(\d+)$/);if(m&&MUNDOS[m[1]-1]?.l[m[2]-1]){vista='leccion';abre(m[1]-1,m[2]-1,p)}else{L=null;const q=h.match(/^(caso|clase)-(\d+)$/);if(q&&q[1]==='caso'&&CASOS[q[2]-1]){CS={i:q[2]-1,p:0};vista='caso'}else if(q&&q[1]==='clase'&&CLASES[q[2]-1]){CL=q[2]-1;vista='clase'}else vista=['caso','clase'].includes(h)||!V[h]?'hoy':h;if(vista==='repaso')RP=null;if(vista==='dinero')mesVer=mesISO();render();scrollTo(0,0)}
- const a=['leccion','juego','repaso','caso','clase'].includes(vista)?'curso':vista==='futuro'?'plan':vista;$('#nav').innerHTML=NAV.map(([k,n])=>`<a href="#${k}" ${k===a?'aria-current="page"':''}>${n}</a>`).join('');$('#idea').hidden=!['leccion','curso','clase'].includes(vista)}
+ const a=['leccion','juego','repaso','caso','clase'].includes(vista)?'curso':['futuro','estudio'].includes(vista)?'plan':vista;$('#nav').innerHTML=NAV.map(([k,n])=>`<a href="#${k}" ${k===a?'aria-current="page"':''}>${n}</a>`).join('');$('#idea').hidden=!['leccion','curso','clase'].includes(vista)}
 addEventListener('hashchange',()=>ruta());
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b)});
 document.addEventListener('submit',e=>{const f=e.target.dataset.f;if(f){e.preventDefault();F[f]?.(e.target)}});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='edicion'){edicion=+t.value;render();return}if(t.dataset.c)C[t.dataset.c](t)});
-document.addEventListener('input',e=>{const t=e.target;if(t.dataset.i==='palanca'){DB.set('dinero',t.id==='lv_rec'?'conf-rec':'conf-ext',+t.value);pintaPlan()}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.i==='estudio'){const k=t.id.slice(3);DB.set('estudio',k,t.id.startsWith('es_')?t.value:aNum(t.value));pintaEstudio()}
+ if(t.dataset.i==='palanca'){DB.set('dinero',t.id==='lv_rec'?'conf-rec':'conf-ext',+t.value);pintaPlan()}
  if(t.dataset.i==='futuro'){DB.set('curso','f-'+t.id,t.dataset.tipo==='$'?aNum(t.value):aPct(t.value));pintaFuturo()}});
 document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset?.tipo==='$'&&t.value)t.value=aNum(t.value).toLocaleString('es-CL')});
 document.addEventListener('keydown',e=>{if(vista!=='leccion'||!L||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||$('#dlg').open)return;if(e.key==='ArrowRight')A.sigue();if(e.key==='ArrowLeft'&&L.p)A.atras()});
