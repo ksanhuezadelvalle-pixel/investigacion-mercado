@@ -3,7 +3,13 @@ const INSTALADA=!window.claude&&/^https?:$/.test(location.protocol);
 if(INSTALADA){const l=(r,h)=>{const e=document.createElement('link');e.rel=r;e.href=h;document.head.append(e)};l('manifest','manifest.webmanifest');l('apple-touch-icon','icono-180.png');for(const[n,c]of[['apple-mobile-web-app-title','Luquita'],['apple-mobile-web-app-capable','yes'],['robots','noindex']]){const m=document.createElement('meta');m.name=n;m.content=c;document.head.append(m)}
  navigator.serviceWorker?.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{});nube('Guardado solo en este teléfono. Copia tus datos de vez en cuando.')}
 const enPantalla=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-const avisoInstalar=()=>INSTALADA&&!enPantalla()?'<section class="band soft"><h2>Ponla en tu pantalla de inicio</h2><ol><li>Abre esta página en <b>Safari</b>.</li><li>Toca <b>Compartir</b>, el cuadrado con la flecha.</li><li>Elige <b>Agregar a inicio</b> y confirma.</li></ol><p>Después ábrela siempre desde el ícono: ahí se guardan tus datos.</p></section>':'';
+let pideInstalar=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();pideInstalar=e;if(typeof vista!=='undefined'&&vista==='hoy')refresca()});addEventListener('appinstalled',()=>{pideInstalar=null;aviso('Luquita quedó instalada. Ábrela desde su ícono.')});
+A.instala=async()=>{const p=pideInstalar;if(!p)return;pideInstalar=null;await p.prompt()};
+const esApple=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent);
+const avisoInstalar=()=>{if(!INSTALADA||enPantalla())return'';const fin='<p>Después ábrela siempre desde el ícono: ahí se guardan tus datos.</p></section>',ini='<section class="band soft"><h2>Ponla en tu pantalla de inicio</h2>';
+ if(esApple())return ini+'<ol><li>Abre esta página en <b>Safari</b>.</li><li>Toca <b>Compartir</b>, el cuadrado con la flecha.</li><li>Elige <b>Agregar a inicio</b> y confirma.</li></ol>'+fin;
+ if(pideInstalar)return ini+'<button class="pri" data-a="instala">Instalar Luquita</button>'+fin;
+ return ini+'<ol><li>Abre esta página en <b>Chrome</b>.</li><li>Toca los <b>tres puntitos</b>, arriba a la derecha.</li><li>Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li></ol>'+fin};
 const b64=s=>btoa(String.fromCharCode(...new Uint8Array(new TextEncoder().encode(s)))),de64=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
 function todos(){const n=new Set(Object.keys(DB.docs));try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('pse:'))n.add(k.slice(4))}}catch{}const o={};n.forEach(x=>{o[x]={...DB.doc(x)}});return o}
 A.copiadatos=()=>{const o=todos();if(SEN().nombre&&!conf('nombre'))(o.dinero??={})['conf-nombre']={v:SEN().nombre,u:Date.now()};copia('LUCA1:'+b64(JSON.stringify(o)))};
