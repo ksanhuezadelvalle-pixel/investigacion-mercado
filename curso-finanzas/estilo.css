@@ -68,3 +68,4 @@ blockquote{margin:0 0 16px;font-size:20px;line-height:1.5;overflow-wrap:anywhere
 .rango{position:relative;height:12px;border-radius:6px;background:var(--linea);margin:14px 0 6px}.rango i{position:absolute;top:-6px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--azul);border:3px solid var(--card)}
 .aviso{margin-top:24px;padding-top:20px;border-top:2px solid var(--ink)}
 .soft .fb{background:var(--card)}
+@media(max-width:600px){.lista .n2{font-size:21px}}
