@@ -53,3 +53,12 @@ details{border-bottom:1px solid var(--linea)}summary{cursor:pointer;padding:14px
 .pie{font-size:15px;color:var(--sub);border-top:1px solid var(--linea);padding-bottom:90px}[hidden]{display:none!important}
 [tabindex="-1"]:focus{outline:0}
 @media(max-width:600px){.inds{grid-template-columns:repeat(2,minmax(0,1fr))}.campos{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}}
+.prio{padding:0;list-style:none;counter-reset:q;display:grid;gap:22px}.prio li{counter-increment:q;padding-left:64px;position:relative}.prio li::before{content:counter(q);position:absolute;left:0;top:-6px;font:800 48px/1 'Baloo 2',sans-serif;color:var(--acc)}.prio h3{font-size:23px}.prio p{margin:0 0 6px}
+.area{display:grid;grid-template-columns:170px 1fr 40px;gap:2px 16px;align-items:center;margin:12px 0}.area small{grid-column:2/-1}@media(max-width:600px){.area{grid-template-columns:1fr 40px}.area a{grid-column:1/-1}.area small{grid-column:1/-1}}
+.chk{flex-wrap:nowrap;cursor:pointer;margin:8px 0;font-size:17px}.chk input,.chk>*{margin:0}.chk input{width:26px;min-height:26px;flex:none}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--azul)}output{font-weight:800}
+.hitos{list-style:none;padding:0 0 0 22px;margin:0;border-left:4px solid var(--azul)}.hitos li{position:relative;padding:0 0 20px}.hitos li::before{content:'';position:absolute;left:-33px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--azul)}.hitos small,.hitos b{display:block}.hitos small::first-letter{text-transform:uppercase}
+.activa{border:2px solid var(--ink);border-radius:16px;padding:18px;margin:16px 0;background:var(--card)}
+.chat{display:grid;gap:12px;margin-bottom:18px}.msj{background:var(--soft);border-radius:16px;padding:14px 18px;max-width:min(100%,680px)}.msj.yo{justify-self:end;background:var(--btn);color:var(--btnt)}.msj p:last-child,.msj ul:last-child{margin-bottom:0}.rapido textarea{border-color:var(--ink)}
+.masterc{font-size:18px}.masterc table{margin:12px 0 18px}.masterc h3{font-size:22px}
+summary small{font-weight:400}
