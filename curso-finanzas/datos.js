@@ -74,7 +74,7 @@ function cuentas(mes=mesISO()){
 function jugadas(c){
  const mini=c.esencial/2,mm=mesesMeta(),full=c.esencial*mm,cap=Math.max(c.margen,0),meses=f=>cap>0?`Con los ${plata(cap)} que te sobran al mes, tardas cerca de ${Math.ceil(f/cap)} ${Math.ceil(f/cap)===1?'mes':'meses'}.`:'Primero necesitas que te sobre algo al mes.';
  const cara=[...c.caras].sort((a,b)=>b.r-a.r)[0];
- const l=[['Sacar la foto',c.ing>0&&c.gasto>0,'Anota tus ingresos y gastos fijos. Aproximado sirve.','#dinero'],
+ const l=[['Sacar la foto',c.ing>0&&!faltaForm(c),'Anota tus ingresos y gastos fijos. Aproximado sirve.','#dinero'],
  ['Que sobre plata',c.margen>0,c.ing?`Hoy te faltan ${plata(-c.margen)} al mes. Busca el gasto más grande que puedas cambiar, o un ingreso extra.`:'Se calcula cuando tengas la foto.','#dinero'],
  ['Mini fondo de emergencia',c.esencial>0&&c.liq>=mini,`Junta ${plata(mini)}, medio mes de gastos esenciales. ${meses(mini-c.liq)}`,'#dinero'],
  ['Eliminar deudas caras',c.ing>0&&!c.caras.length,cara?`Paga los mínimos y manda todo lo extra a “${cara.n}”: cobra ${dec(cara.r,2)}% al mes.`:'Agrega tus deudas para saber cuál va primero.','#dinero'],

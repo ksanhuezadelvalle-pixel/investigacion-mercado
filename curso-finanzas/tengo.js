@@ -5,7 +5,7 @@ const TIPOS={seguro:'Más seguras',nucleo:'Fondos amplios',estable:'Empresas est
 const spread=x=>x?.compra&&x?.venta?(x.compra-x.venta)/x.compra*100:null;
 let TG={m:50000},tf='todas';
 const tgv=(k,d)=>TG[k]??d;
-function situacion(){const c=cuentas(),hay=c.ing>0&&c.gasto>0&&(c.act.length>0||c.deudas.length>0);return{hay,deuda:tgv('deuda',hay?(c.caras.length?'si':'no'):''),colchon:tgv('colchon',hay?(c.liq>=c.esencial/2?'si':'no'):''),plazo:+tgv('plazo',conf('plazo',4)),animo:+tgv('animo',conf('animo',1)),modo:tgv('modo','base'),m:TG.m||0}}
+function situacion(){const c=cuentas(),hay=c.ing>0&&!faltaForm(c)&&(c.act.length>0||c.deudas.length>0);return{hay,deuda:tgv('deuda',hay?(c.caras.length?'si':'no'):''),colchon:tgv('colchon',hay?(c.liq>=c.esencial/2?'si':'no'):''),plazo:+tgv('plazo',conf('plazo',4)),animo:+tgv('animo',conf('animo',1)),modo:tgv('modo','base'),m:TG.m||0}}
 function reparte(s){
  const cara=[...cuentas().caras].sort((a,b)=>b.r-a.r)[0];
  if(s.deuda==='si')return{tipo:'deuda',cara};

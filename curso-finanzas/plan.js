@@ -4,7 +4,7 @@ const mesesMeta=()=>Math.min(9,(conf('tipo','fijo')==='variable'?6:3)+(+conf('de
 const PROT=[['salud','Tengo cobertura de salud y sé cómo usarla'],['vida','Si alguien depende de mí, tengo un seguro de vida (o nadie depende)'],['clave','Mi banco y correo tienen verificación en dos pasos'],['papel','Alguien de confianza sabe dónde están mis papeles']];
 const lim=(x)=>Math.max(0,Math.min(100,Math.round(x)));
 function diagnostico(){
- const c=cuentas(),hay=c.ing>0&&c.gasto>0,mm=mesesMeta(),col=c.esencial?c.liq/c.esencial:0,mr=c.margen/Math.max(1,c.ing),dr=c.cuotas/Math.max(1,c.ing),cr=(c.cat.casa||0)/Math.max(1,c.ing),ir=c.inv/Math.max(1,c.gasto*12),pr=PROT.filter(p=>conf('prot-'+p[0])).length;
+ const c=cuentas(),hay=c.ing>0&&!faltaForm(c),mm=mesesMeta(),col=c.esencial?c.liq/c.esencial:0,mr=c.margen/Math.max(1,c.ing),dr=c.cuotas/Math.max(1,c.ing),cr=(c.cat.casa||0)/Math.max(1,c.ing),ir=c.inv/Math.max(1,c.gasto*12),pr=PROT.filter(p=>conf('prot-'+p[0])).length;
  const L0=MUNDOS.flatMap((m,i)=>m.l.map((_,l)=>hecha(i,l)));
  const a=[
  ['Flujo mensual',lim(mr/.2*100),`${dec(mr*100,0)}% de tu ingreso queda libre`,'Referencia: 20% o más','#dinero'],
