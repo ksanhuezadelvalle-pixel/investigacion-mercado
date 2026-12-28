@@ -57,24 +57,24 @@ function leeRapido(s){
  const d=new Date();if(/\bayer\b/.test(p))d.setDate(d.getDate()-1);
  const i=p.indexOf(m[0]);let nom=(s.slice(0,i)+' '+s.slice(i+m[0].length)).replace(/\bayer\b|\bhoy\b|[+$]/gi,'').replace(/\s+/g,' ').trim();
  const ing=/^\s*\+/.test(s)||/\b(sueldo|me pagaron|ingreso|venta|boleta|devolucion)\b/.test(p);
- return{t:ing?'i':'g',n:nom||(ing?'Ingreso':'Gasto'),m:Math.round(n),c:ing?'':adivina(nom),d:fechaISO(d)}}
+ return{t:ing?'i':'g',n:nom||(ing?'Ingreso':'Gasto'),m:Math.round(n),c:ing?'':adivina(nom),d:fechaISO(d),h:Date.now()}}
 
 const CARA=1.2; // % mensual desde el que una deuda se considera cara
 function cuentas(mes=mesISO()){
  const suma=a=>a.reduce((s,x)=>s+(+x.m||0),0),movs=DB.lista('mov-'+mes,'m'),fijos=DB.lista('dinero','fijo'),deudas=DB.lista('dinero','deu'),act=DB.lista('dinero','act'),metas=DB.lista('dinero','meta');
- const ing=suma(fijos.filter(f=>f.t==='i'))+suma(movs.filter(x=>x.t==='i')),fg=fijos.filter(f=>f.t==='g'),fij=suma(fg),cuotas=deudas.reduce((s,d)=>s+(d.s>0?+d.p||0:0),0),gm=movs.filter(x=>x.t==='g'),vari=suma(gm),ahorro=+DB.get('dinero','conf-ahorro',0);
- const prev=suma(DB.lista('mov-'+mesMas(mes,-1),'m').filter(x=>x.t==='g')),varRef=Math.max(prev,vari);
+ const ing=suma(fijos.filter(f=>f.t==='i'))+suma(movs.filter(x=>x.t==='i')),fg=fijos.filter(f=>f.t==='g'&&!f.est),est=fijos.filter(f=>f.t==='g'&&f.est),fij=suma(fg),cuotas=deudas.reduce((s,d)=>s+(d.s>0?+d.p||0:0),0),gm=movs.filter(x=>x.t==='g'),vari=suma(gm),ahorro=+DB.get('dinero','conf-ahorro',0);
+ const prev=suma(DB.lista('mov-'+mesMas(mes,-1),'m').filter(x=>x.t==='g')),real={};gm.forEach(x=>{const c=CAT[x.c]?x.c:'otros';real[c]=(real[c]||0)+x.m});const pasado=mes<mesISO(),day={...real};if(!pasado)est.forEach(x=>{day[x.c]=Math.max(real[x.c]||0,x.m)});const varRef=pasado?vari:Math.max(est.length?0:prev,Object.values(day).reduce((a,x)=>a+x,0));
  const hoy=new Date(),dias=mes===mesISO()?new Date(hoy.getFullYear(),hoy.getMonth()+1,0).getDate()-hoy.getDate()+1:1;
  const libre=ing-fij-cuotas-ahorro-vari,margen=ing-fij-cuotas-varRef;
- const nec=suma(fg.filter(f=>(CAT[f.c]||CAT.otros)[1]==='n'))+suma(gm.filter(f=>(CAT[f.c]||CAT.otros)[1]==='n')),esencial=nec+cuotas;
+ const nec=suma(fg.filter(f=>(CAT[f.c]||CAT.otros)[1]==='n'))+Object.entries(day).filter(([k])=>CAT[k][1]==='n').reduce((a,x)=>a+x[1],0),esencial=nec+cuotas;
  const liq=suma(act.filter(a=>a.k==='liq')),inv=suma(act.filter(a=>a.k==='inv')),bien=suma(act.filter(a=>a.k==='cosa')),debe=deudas.reduce((s,d)=>s+(+d.s||0),0);
- const cat={};[...fg,...gm].forEach(x=>{const c=CAT[x.c]?x.c:'otros';cat[c]=(cat[c]||0)+x.m});
- return{movs,fijos,deudas,act,metas,ing,fij,cuotas,vari,varRef,ahorro,libre,dias,margen,esencial,liq,inv,bien,debe,neto:liq+inv+bien-debe,cat,gasto:fij+cuotas+vari,caras:deudas.filter(d=>d.s>0&&d.r>=CARA)}}
+ const cat={...day},catR={...real};fg.forEach(x=>{const c=CAT[x.c]?x.c:'otros';cat[c]=(cat[c]||0)+x.m;catR[c]=(catR[c]||0)+x.m});
+ return{movs,fijos,deudas,act,metas,ing,fij,cuotas,vari,varRef,ahorro,libre,dias,margen,esencial,liq,inv,bien,debe,neto:liq+inv+bien-debe,cat,catR,est,real,gasto:fij+cuotas+varRef,caras:deudas.filter(d=>d.s>0&&d.r>=CARA)}}
 
 function jugadas(c){
  const mini=c.esencial/2,mm=mesesMeta(),full=c.esencial*mm,cap=Math.max(c.margen,0),meses=f=>cap>0?`Con los ${plata(cap)} que te sobran al mes, tardas cerca de ${Math.ceil(f/cap)} ${Math.ceil(f/cap)===1?'mes':'meses'}.`:'Primero necesitas que te sobre algo al mes.';
  const cara=[...c.caras].sort((a,b)=>b.r-a.r)[0];
- const l=[['Sacar la foto',c.ing>0&&c.fij+c.vari>0,'Anota tus ingresos y gastos fijos. Aproximado sirve.','#dinero'],
+ const l=[['Sacar la foto',c.ing>0&&c.gasto>0,'Anota tus ingresos y gastos fijos. Aproximado sirve.','#dinero'],
  ['Que sobre plata',c.margen>0,c.ing?`Hoy te faltan ${plata(-c.margen)} al mes. Busca el gasto más grande que puedas cambiar, o un ingreso extra.`:'Se calcula cuando tengas la foto.','#dinero'],
  ['Mini fondo de emergencia',c.esencial>0&&c.liq>=mini,`Junta ${plata(mini)}, medio mes de gastos esenciales. ${meses(mini-c.liq)}`,'#dinero'],
  ['Eliminar deudas caras',c.ing>0&&!c.caras.length,cara?`Paga los mínimos y manda todo lo extra a “${cara.n}”: cobra ${dec(cara.r,2)}% al mes.`:'Agrega tus deudas para saber cuál va primero.','#dinero'],

@@ -69,3 +69,4 @@ blockquote{margin:0 0 16px;font-size:20px;line-height:1.5;overflow-wrap:anywhere
 .aviso{margin-top:24px;padding-top:20px;border-top:2px solid var(--ink)}
 .soft .fb{background:var(--card)}
 @media(max-width:600px){.lista .n2{font-size:21px}}
+.num.mes{display:block;font-size:clamp(27px,5vw,44px);white-space:nowrap;line-height:1.15}

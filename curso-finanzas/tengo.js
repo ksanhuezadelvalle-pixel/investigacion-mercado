@@ -5,7 +5,7 @@ const TIPOS={seguro:'Más seguras',nucleo:'Fondos amplios',estable:'Empresas est
 const spread=x=>x?.compra&&x?.venta?(x.compra-x.venta)/x.compra*100:null;
 let TG={m:50000},tf='todas';
 const tgv=(k,d)=>TG[k]??d;
-function situacion(){const c=cuentas(),hay=c.ing>0;return{hay,deuda:tgv('deuda',hay?(c.caras.length?'si':'no'):''),colchon:tgv('colchon',hay?(c.liq>=c.esencial/2?'si':'no'):''),plazo:+tgv('plazo',conf('plazo',4)),animo:+tgv('animo',conf('animo',1)),modo:tgv('modo','base'),m:TG.m||0}}
+function situacion(){const c=cuentas(),hay=c.ing>0&&c.gasto>0&&(c.act.length>0||c.deudas.length>0);return{hay,deuda:tgv('deuda',hay?(c.caras.length?'si':'no'):''),colchon:tgv('colchon',hay?(c.liq>=c.esencial/2?'si':'no'):''),plazo:+tgv('plazo',conf('plazo',4)),animo:+tgv('animo',conf('animo',1)),modo:tgv('modo','base'),m:TG.m||0}}
 function reparte(s){
  const cara=[...cuentas().caras].sort((a,b)=>b.r-a.r)[0];
  if(s.deuda==='si')return{tipo:'deuda',cara};
@@ -53,11 +53,12 @@ function riesgoHTML(s,R){const f=R.filas.find(x=>x.k==='sat'),c=UNI().filter(x=>
 
 // Plan fijo mensual
 const fijoP=()=>DB.get('dinero','conf-planfijo'),hechoP=(m=mesISO())=>DB.get('dinero','aporte-'+m);
-const tocaFijo=()=>{const f=fijoP();return f&&!hechoP()&&new Date().getDate()>=f.d};
-function fijoHTML(){const f=fijoP(),b=base(),sug=f?.m||(b.ok?b.ap:50000)||50000,ms=DB.lista('dinero','aporte'),tot=ms.reduce((a,x)=>a+x.m,0);
- return `<section class="band soft" id="planfijo"><h2>${f?`Tu plan fijo: ${plata(f.m)} cada día ${f.d}`:'Mejor aún: un plan fijo'}</h2><p>${f?`Llevas ${ms.length} ${ms.length===1?'mes':'meses'} y ${plata(tot)} aportados. Lo extra que tengas, lo sumas arriba.`:'Decides una vez y se repite solo. No depende de acordarte, de tener ganas ni de adivinar el mejor día.'}</p>
- <div class="campos"><label>Aporte al mes<input id="pf_m" data-tipo="$" inputmode="numeric" value="${sug.toLocaleString('es-CL')}"></label><label>Día del mes<input id="pf_d" inputmode="numeric" value="${f?.d||5}"></label></div>
+const mesFijo=()=>{const f=fijoP();if(!f)return null;const h=mesISO(),a=mesMas(h,-1),hoy=fechaISO();if(new Date().getDate()<=15&&!hechoP(a)&&(f.c||hoy)<=fechaDe(f.d,a))return a;return !hechoP(h)&&fechaDe(f.d,h)<=hoy?h:null};
+const tocaFijo=()=>mesFijo();
+function fijoHTML(){const f=fijoP(),b=base(),sug=f?.m||puedoInvertir()||(b.ok?b.ap:0)||50000,ms=DB.lista('dinero','aporte'),tot=ms.reduce((a,x)=>a+x.m,0);
+ return `<section class="band soft" id="planfijo"><h2>${f?`Tu plan fijo: ${plata(f.m)} cada ${verDia(f.d)}`:'Mejor aún: un plan fijo'}</h2><p>${f?`Llevas ${ms.length} ${ms.length===1?'mes':'meses'} y ${plata(tot)} aportados. Lo extra que tengas, lo sumas arriba.`:'Decides una vez y se repite solo. No depende de acordarte, de tener ganas ni de adivinar el mejor día.'}</p>
+ <div class="campos"><label>Aporte al mes<input id="pf_m" data-tipo="$" inputmode="numeric" value="${sug.toLocaleString('es-CL')}"></label><label>¿Cuándo?<select id="pf_d">${[...(ingresos().some(i=>i.d==='ph')?['ph']:[]),1,5,10,15,20,25].map(d=>`<option value="${d}" ${String(f?.d||(ingresos().some(i=>i.d==='ph')?'ph':5))===String(d)?'selected':''}>${d==='ph'?'Cuando llega mi sueldo':'Día '+d}</option>`).join('')}</select></label></div>
  <div class="fila">${f?`<button class="pri" data-a="aportefijo" ${hechoP()?'disabled':''}>${hechoP()?'Aporte de este mes listo':'Ya hice el aporte de este mes'}</button>`:''}<button class="${f?'':'pri'}" data-a="guardafijo">${f?'Guardar cambios':'Crear mi plan fijo'}</button>${f?'<button class="link" data-a="quitafijo">Quitar plan</button>':''}</div><p class="sub" style="margin-top:12px">La app lo recuerda en “Hoy”, pero no mueve tu plata. Programa la transferencia en tu banco para que sea automático de verdad.</p></section>`}
-A.guardafijo=()=>{const m=aNum($('#pf_m').value),d=Math.max(1,Math.min(28,aNum($('#pf_d').value)||5));if(!m)return aviso('Pon un monto, aunque sea chico.');quieto(()=>DB.set('dinero','conf-planfijo',{m,d}));aviso('Plan fijo guardado')};
+A.guardafijo=()=>{const m=aNum($('#pf_m').value),v=$('#pf_d').value,d=v==='ph'?v:+v;if(!m)return aviso('Pon un monto, aunque sea chico.');quieto(()=>DB.set('dinero','conf-planfijo',{m,d,c:fijoP()?.c||fechaISO()}));aviso('Plan fijo guardado')};
 A.quitafijo=()=>{const v=fijoP();quieto(()=>DB.set('dinero','conf-planfijo',null));aviso('Plan quitado',()=>quieto(()=>DB.set('dinero','conf-planfijo',v)))};
-A.aportefijo=()=>{const f=fijoP(),k='aporte-'+mesISO();if(!f||hechoP())return;const ex=DB.lista('dinero','act').find(a=>a.n==='Plan fijo');const id=ex?.id||'act-'+nid(),an=ex?{n:ex.n,m:ex.m,k:ex.k}:null;quieto(()=>{DB.set('dinero',k,{m:f.m});DB.set('dinero',id,{n:'Plan fijo',m:(ex?.m||0)+f.m,k:'inv'})});monedas();aviso('Aporte sumado a tus inversiones',()=>quieto(()=>{DB.set('dinero',k,null);DB.set('dinero',id,an)}))};
+A.aportefijo=()=>{const f=fijoP(),k='aporte-'+(mesFijo()||mesISO());if(!f||DB.get('dinero',k))return;const ex=DB.lista('dinero','act').find(a=>a.n==='Plan fijo');const id=ex?.id||'act-'+nid(),an=ex?{n:ex.n,m:ex.m,k:ex.k}:null;quieto(()=>{DB.set('dinero',k,{m:f.m});DB.set('dinero',id,{n:'Plan fijo',m:(ex?.m||0)+f.m,k:'inv'})});monedas();aviso('Aporte sumado a tus inversiones',()=>quieto(()=>{DB.set('dinero',k,null);DB.set('dinero',id,an)}))};
