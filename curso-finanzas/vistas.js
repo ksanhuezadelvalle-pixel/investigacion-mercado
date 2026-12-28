@@ -31,9 +31,10 @@ function noticias(){
  ${d.agenda?.length?`<h3>Fechas para mirar</h3><ul class="lista">${d.agenda.map(a=>`<li><b>${esc(verFecha(a.f,{day:'numeric',month:'short'}))}</b><span class="q">${esc(a.t)}</span></li>`).join('')}</ul>`:''}
  <p class="sub">Hecho con resúmenes de búsqueda, no con los artículos completos. Abre la fuente antes de tomar una decisión grande.</p>`}
 const rapido=()=>`<form class="rapido" data-f="rapido"><input id="rap" aria-label="Anotar gasto o ingreso" placeholder="almuerzo 5 lucas" autocomplete="off" enterkeyhint="done"><button class="pri">Anotar</button></form>`;
-V.hoy=()=>{if(!norte())return eligeNorte()+`<section class="band soft" id="noticias">${noticias()}</section>`;const c=cuentas(),j=jugadas(c),x=j.l[j.ahora],s=siguiente(),H=heroHoy();
+V.hoy=()=>{if(!norte())return eligeNorte()+avisoInstalar()+`<section class="band soft" id="noticias">${noticias()}</section>`;const c=cuentas(),j=jugadas(c),x=j.l[j.ahora],s=siguiente(),H=heroHoy();
  return `<section class="hero band"><div class="portada"><div>${H?H.t:`<h1>${norte()[1]} empieza con 4 números</h1><p>${norte()[3]}</p>`}</div>${luca(pone(),H?H.ok:0)}
  <div class="todo">${H?H.b:`<form data-f="parte"><div class="campos"><label>Ingreso líquido al mes<input id="p_ing" data-tipo="$" inputmode="numeric" required placeholder="850.000"></label><label>Arriendo o dividendo<input id="p_casa" data-tipo="$" inputmode="numeric" placeholder="350.000"></label><label>Luz, agua, internet, celular<input id="p_cta" data-tipo="$" inputmode="numeric" placeholder="90.000"></label><label>Quiero guardar al mes<input id="p_aho" data-tipo="$" inputmode="numeric" placeholder="40.000"></label></div><button class="pri">Ver cuánto puedo gastar hoy</button></form>`}</div></div></section>
+ ${avisoInstalar()}
  ${miMes()?`<section class="band">${miMes()}</section>`:""}
  ${c.ing?`<section class="band soft">${consejoHTML()}</section>`:""}
  <section class="band">${retoHTML()}</section>

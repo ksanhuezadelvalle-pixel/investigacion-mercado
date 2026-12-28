@@ -28,7 +28,7 @@ const DB={docs:{},ref:null,listo:false,sucio:{},ocupado:{},t:{},
 const nube=t=>{$('#nube').textContent=t};
 const PUB={noticias:[],mercado:null,radar:null,senales:null,universo:null,estado:'carga'};
 async function conecta(alCambiar){
- const c=window.claude;if(!c?.use){PUB.estado='sin';alCambiar('pub');return}
+ const c=window.claude;if(!c?.use){try{const r=await fetch('publico.json',{cache:'no-cache'});if(!r.ok)throw 0;Object.assign(PUB,await r.json(),{estado:'ok'})}catch{PUB.estado='sin'}alCambiar('pub');return}
  const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
  if(!db){PUB.estado='sin';alCambiar('pub');return}
  const falla=()=>{if(PUB.estado==='carga'){PUB.estado='sin';alCambiar('pub')}};

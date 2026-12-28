@@ -1,6 +1,6 @@
 // Radar de oportunidades: mensaje diario personal, fichas, simulador e historial.
 // senales/actual: {fecha,nombre,items:[{tk,n,v,titulo,p,mon,max,min,favor[],contra[],cambia,mira,plazo,fuente,url}],precios:{TK:{p,mon}},historial:[{tk,n,f,p0,v}]}
-const SEN=()=>PUB.senales||{},precio=tk=>SEN().precios?.[tk]||PUB.universo?.items?.find(x=>x.tk===tk&&x.p),nombre=()=>SEN().nombre?SEN().nombre+', hoy':'Hoy';
+const SEN=()=>PUB.senales||{},precio=tk=>SEN().precios?.[tk]||PUB.universo?.items?.find(x=>x.tk===tk&&x.p),nombre=()=>{const n=SEN().nombre||conf('nombre');return n?n+', hoy':'Hoy'};
 const usd=()=>precio('USD')?.p||0;
 const enMon=(p,m)=>m==='USD'?'US$'+dec(p,2):dec(p,0)+(m==='PTS'?' puntos':'');
 function base(){const c=cuentas(),cara=[...c.caras].sort((a,b)=>b.r-a.r)[0],mini=c.esencial/2;
