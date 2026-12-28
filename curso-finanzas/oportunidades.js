@@ -8,6 +8,7 @@ function base(){const c=cuentas(),cara=[...c.caras].sort((a,b)=>b.r-a.r)[0],mini
  if(c.margen<=0)return{ok:0,t:'es un buen día para tapar una fuga, no para invertir',x:`Te faltan ${plata(-c.margen)} al mes. Lo que inviertas hoy tendrías que venderlo o pedirlo prestado mañana.`,a:['#plan','Ver mi estrategia']};
  if(cara){const r=(Math.pow(1+cara.r/100,12)-1)*100;return{ok:0,t:`tu mejor inversión es pagar “${cara.n}”`,x:`Te cobra ${dec(r,0)}% al año. Cada $100.000 que dejas de deber te ahorran cerca de ${plata(1000*r)} en un año, sin riesgo. Ninguna acción te asegura eso.`,a:['#plan','Ver cuánto pagar']}}
  if(c.liq<mini)return{ok:0,t:'es un buen día para sumar a tu mini fondo',x:`Te faltan ${plata(mini-c.liq)}. Con ese colchón, una caída de la bolsa no te obliga a vender.`,a:['#dinero','Ver mis ahorros']};
+ if(tocaFijo())return{ok:1,ap:fijoP().m,t:`toca tu aporte fijo: ${plata(fijoP().m)}`,x:'Hazlo y sigue con tu día. No hace falta mirar si el mercado subió o bajó.',a:['#tengo','Ver cómo repartirlo']};
  const mm=mesesMeta(),lleno=c.liq>=c.esencial*mm,ap=Math.floor(c.margen*(lleno?.8:.3)/1000)*1000;
  return{ok:1,ap,t:`es un buen día para tu aporte del mes: ${plata(ap)}`,x:lleno?'Tu base está lista. Va a tu fondo amplio, según tu plazo. El mejor día suele ser el que está automatizado.':`Tu mini fondo está listo. Mientras completas ${mm} meses de colchón, puedes partir con una parte pequeña en un fondo amplio.`,a:['#invertir','Ver mi mezcla']}}
 function tope(){const c=cuentas(),b=base();return b.ok?Math.floor((c.inv+b.ap*12)*.05/1000)*1000:0}
