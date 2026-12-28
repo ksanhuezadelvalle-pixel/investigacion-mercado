@@ -1,0 +1,25 @@
+const NAV=[['hoy','Hoy'],['dinero','Dinero'],['invertir','Invertir'],['futuro','Futuro'],['curso','Curso'],['juego','Juego']];
+let vista='hoy';
+function render(){if(vista==='leccion')return;$('#app').innerHTML=V[vista]();
+ if(vista==='dinero'&&$('#sal-deudas'))activaCalc('deudas',$('#app'));
+ if(vista==='invertir')pintaMezcla();
+ if(vista==='futuro'){pintaFuturo();['libertad','minimo','inflacion'].forEach(i=>activaCalc(i,$('#app')))}}
+function ruta(p=0){const h=location.hash.slice(1),m=h.match(/^leccion-(\d+)-(\d+)$/);if(m&&MUNDOS[m[1]-1]?.l[m[2]-1]){vista='leccion';abre(m[1]-1,m[2]-1,p)}else{L=null;vista=V[h]?h:'hoy';if(vista==='dinero')mesVer=mesISO();render();scrollTo(0,0)}
+ const a=vista==='leccion'?'curso':vista;$('#nav').innerHTML=NAV.map(([k,n])=>`<a href="#${k}" ${k===a?'aria-current="page"':''}>${n}</a>`).join('');$('#idea').hidden=vista!=='leccion'&&vista!=='curso'}
+addEventListener('hashchange',()=>ruta());
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b)});
+document.addEventListener('submit',e=>{const f=e.target.dataset.f;if(f){e.preventDefault();F[f]?.(e.target)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='edicion'){edicion=+t.value;render();return}if(t.dataset.c)C[t.dataset.c](t)});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.i==='futuro'){DB.set('curso','f-'+t.id,t.dataset.tipo==='$'?aNum(t.value):aPct(t.value));pintaFuturo()}});
+document.addEventListener('focusout',e=>{const t=e.target;if(t.dataset?.tipo==='$'&&t.value)t.value=aNum(t.value).toLocaleString('es-CL')});
+document.addEventListener('keydown',e=>{if(vista!=='leccion'||!L||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||$('#dlg').open)return;if(e.key==='ArrowRight')A.sigue();if(e.key==='ArrowLeft'&&L.p)A.atras()});
+$('#idea').onclick=()=>{$('#dlg').innerHTML='<form><h2>¿Qué se te ocurrió?</h2><p>Lo guardo aquí y tú sigues con lo tuyo.</p><textarea id="ideat" rows="3" required aria-label="Idea"></textarea><div class="fila"><button class="pri">Estacionar</button><button type="button" data-a="cierra">Cancelar</button></div></form>';$('#dlg form').onsubmit=e=>{e.preventDefault();DB.set('curso','park-'+nid(),$('#ideat').value.trim());$('#dlg').close();if(vista!=='leccion')render();aviso('Estacionada. La verás en “Curso”.')};$('#dlg').showModal()};
+const ro=new ResizeObserver(()=>{if(vista==='futuro')pintaFuturo()});ro.observe(document.body);
+// Tras un cambio remoto se repinta solo si no estás escribiendo.
+let pend=false;const refresca=()=>{const a=document.activeElement;if(vista==='leccion'||$('#dlg').open||/INPUT|TEXTAREA|SELECT/.test(a?.tagName)){pend=true;return}pend=false;const y=scrollY;render();scrollTo(0,y)};
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend)refresca()},300));
+const hot=window.claude?.hot;
+function arranca(d={}){ruta(d.p||0);if(d.J){J=d.J;if(vista==='juego')render()}for(const[k,v]of Object.entries(d.b||{})){const e=document.getElementById(k);if(e&&!e.value)e.value=v}
+ conecta(refresca).catch(()=>{PUB.estado='sin';refresca()});window.claude?.use?.('tts').then(t=>{TTS=t}).catch(()=>{})}
+hot?.snapshot?.(()=>({p:L?.p||0,J,b:Object.fromEntries(['rap','p_ing','p_casa','p_cta','p_aho'].map(i=>[i,document.getElementById(i)?.value]).filter(x=>x[1]))}));
+if(hot?.ready)hot.ready(d=>arranca(d||{}));else arranca(hot?.data||{});
