@@ -63,10 +63,10 @@ function leeRapido(s){
  const lim=limpiaNombre(nom),ca=adivina(lim);return{t:ing?'i':'g',n:lim||(ing?'Ingreso':'Gasto'),m:Math.round(n),c:ing?'':ca==='otros'?adivina(nom):ca,d:fechaISO(d),h:Date.now()}}
 
 const CARA=1.2; // % mensual desde el que una deuda se considera cara
-function cuentas(mes=mesISO()){
- const suma=a=>a.reduce((s,x)=>s+(+x.m||0),0),movs=DB.lista('mov-'+mes,'m'),fijos=conServicios(DB.lista('dinero','fijo'),mes),deudas=DB.lista('dinero','deu'),act=DB.lista('dinero','act'),metas=DB.lista('dinero','meta');
- const ing=suma(fijos.filter(f=>f.t==='i'))+suma(movs.filter(x=>x.t==='i')),fg=fijos.filter(f=>f.t==='g'&&!f.est),est=fijos.filter(f=>f.t==='g'&&f.est),fij=suma(fg),cuotas=deudas.reduce((s,d)=>s+(d.s>0?+d.p||0:0),0),gm=movs.filter(x=>x.t==='g'),vari=suma(gm),ahorro=+DB.get('dinero','conf-ahorro',0);
- const prev=suma(DB.lista('mov-'+mesMas(mes,-1),'m').filter(x=>x.t==='g')),real={};gm.forEach(x=>{const c=CAT[x.c]?x.c:'otros';real[c]=(real[c]||0)+x.m});const pasado=mes<mesISO(),day={...real};if(!pasado)est.forEach(x=>{day[x.c]=Math.max(real[x.c]||0,x.m)});
+function cuentas(mes=mesPlan()){
+ const suma=a=>a.reduce((s,x)=>s+(+x.m||0),0),movs=movsDe(mes),fijos=conReales(DB.lista('dinero','fijo'),mes),deudas=DB.lista('dinero','deu'),act=DB.lista('dinero','act'),metas=DB.lista('dinero','meta');
+ const ing=suma(fijos.filter(f=>f.t==='i'))+suma(movs.filter(x=>x.t==='i')),fg=fijos.filter(f=>f.t==='g'&&!f.est),est=fijos.filter(f=>f.t==='g'&&f.est),fij=suma(fg),cuotas=deudas.reduce((s,d)=>s+(d.s>0||cuoPag(mes,d.id)?+d.p||0:0),0),gm=movs.filter(x=>x.t==='g'),vari=suma(gm),ahorro=+DB.get('dinero','conf-ahorro',0);
+ const prev=suma(movsDe(mesMas(mes,-1)).filter(x=>x.t==='g')),real={};gm.forEach(x=>{const c=CAT[x.c]?x.c:'otros';real[c]=(real[c]||0)+x.m});const pasado=mes<mesPlan(),day={...real};if(!pasado)est.forEach(x=>{day[x.c]=Math.max(real[x.c]||0,x.m)});
  // El total del día no tiene categoría: primero ocupa lo que quedaba del presupuesto.
  if(!pasado&&est.length&&day.dia){const cupo=est.reduce((a,x)=>a+day[x.c]-(real[x.c]||0),0);day.dia=Math.max(0,day.dia-cupo);if(!day.dia)delete day.dia}
  const varRef=pasado?vari:Math.max(est.length?0:prev,Object.values(day).reduce((a,x)=>a+x,0));
