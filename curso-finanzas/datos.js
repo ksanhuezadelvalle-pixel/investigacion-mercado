@@ -47,9 +47,11 @@ async function conecta(alCambiar){
 }
 
 const CAT={casa:['Casa','n'],cuentas:['Cuentas','n'],comida:['Comida','n'],transporte:['Transporte','n'],salud:['Salud','n'],educacion:['Educación','n'],familia:['Familia','n'],deliv:['Delivery y salidas','g'],subs:['Suscripciones','g'],ropa:['Ropa y compras','g'],gustos:['Gustos','g'],otros:['Otros','g'],dia:['Total del día','x']};
-const PALABRAS={casa:'arriendo dividendo gasto comun mueble ferreteria',cuentas:'luz agua gas internet celular plan telefono cuenta',comida:'super supermercado feria pan verdura lider jumbo unimarc tottus almuerzo colacion comida',transporte:'bencina metro micro bip uber taxi didi cabify peaje tag estacionamiento pasaje',salud:'farmacia remedio doctor medico dentista isapre terapia psicologo examen',educacion:'curso universidad colegio libro mensualidad',familia:'hijo jardin mama papa perro gato veterinario',deliv:'rappi pedidosya delivery restaurant cafe bar pizza sushi completo cerveza',subs:'netflix spotify suscripcion hbo disney prime icloud gimnasio gym',ropa:'ropa zapatillas polera shein falabella mercadolibre aliexpress temu',gustos:'cine juego concierto regalo steam entrada'};
+const PALABRAS={casa:'arriendo dividendo gasto comun mueble ferreteria',cuentas:'luz agua gas internet celular plan telefono cuenta',comida:'super supermercado feria pan verdura lider jumbo unimarc tottus almuerzo colacion comida',transporte:'bencina metro micro bip uber taxi didi cabify peaje tag estacionamiento pasaje',salud:'farmacia remedio doctor medico dentista isapre terapia psicologo examen',educacion:'curso universidad colegio libro mensualidad',familia:'hijo jardin mama papa perro gato veterinario',deliv:'rappi pedidosya delivery restaurant cafe bar pizza sushi completo cerveza helado hamburguesa mcdonalds golosina dulce papas parque paseo',subs:'netflix spotify suscripcion hbo disney prime icloud gimnasio gym',ropa:'ropa zapatillas polera shein falabella mercadolibre aliexpress temu',gustos:'cine juego concierto regalo steam entrada'};
 const plano=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function adivina(t){const w=plano(t).split(/[^a-z]+/);for(const c in PALABRAS)if(w.some(x=>x.length>2&&PALABRAS[c].split(' ').some(p=>x===p||x===p+'s')))return c;return 'otros'}
+// "Fui al parque y gasté en helados" se guarda como "Helados".
+function limpiaNombre(s){const v=s.match(/(?:^|\s)(?:gast[eé]|compr[eé]|pagu[eé])\s+(?:en\s+|de\s+)?(?:(?:el|la|los|las|un|una|unos|unas)\s+)?(\S.*)$/i);let x=(v?v[1]:s.replace(/^\s*(?:fui|fuimos|salimos|sal[ií])\s+(?:al?|a la|con)\s+/i,'')).replace(/\s+(?:en|de|por|y)$/i,'').trim();if(x===x.toUpperCase())x=x.toLowerCase();return x?x[0].toUpperCase()+x.slice(1):''}
 // "almuerzo 5 lucas", "+ sueldo 900.000", "uber 4500 ayer"
 function leeRapido(s){
  const p=plano(s),m=p.match(/(\d[\d.,]*)\s*(lucas?|k|mil|palos?|millon(?:es)?)?\b/);if(!m)return null;
@@ -58,7 +60,7 @@ function leeRapido(s){
  const d=new Date();if(/\bayer\b/.test(p))d.setDate(d.getDate()-1);
  const i=p.indexOf(m[0]);let nom=(s.slice(0,i)+' '+s.slice(i+m[0].length)).replace(/\bayer\b|\bhoy\b|[+$]/gi,'').replace(/\s+/g,' ').trim();
  const ing=/^\s*\+/.test(s)||/\b(sueldo|me pagaron|ingreso|venta|boleta|devolucion)\b/.test(p);
- return{t:ing?'i':'g',n:nom||(ing?'Ingreso':'Gasto'),m:Math.round(n),c:ing?'':adivina(nom),d:fechaISO(d),h:Date.now()}}
+ const lim=limpiaNombre(nom),ca=adivina(lim);return{t:ing?'i':'g',n:lim||(ing?'Ingreso':'Gasto'),m:Math.round(n),c:ing?'':ca==='otros'?adivina(nom):ca,d:fechaISO(d),h:Date.now()}}
 
 const CARA=1.2; // % mensual desde el que una deuda se considera cara
 function cuentas(mes=mesISO()){
