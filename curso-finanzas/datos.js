@@ -27,8 +27,9 @@ const DB={docs:{},ref:null,listo:false,sucio:{},ocupado:{},t:{},
 };
 const nube=t=>{$('#nube').textContent=t};
 const PUB={noticias:[],mercado:null,radar:null,senales:null,universo:null,estado:'carga'};
+async function traePublico(alCambiar){try{const r=await fetch('publico.json',{cache:'no-cache'});if(!r.ok)throw 0;Object.assign(PUB,await r.json(),{estado:'ok',hora:Date.now()})}catch{if(PUB.estado!=='ok')PUB.estado='sin'}alCambiar('pub')}
 async function conecta(alCambiar){
- const c=window.claude;if(!c?.use){try{const r=await fetch('publico.json',{cache:'no-cache'});if(!r.ok)throw 0;Object.assign(PUB,await r.json(),{estado:'ok'})}catch{PUB.estado='sin'}alCambiar('pub');return}
+ const c=window.claude;if(!c?.use){await traePublico(alCambiar);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(PUB.hora||0)>36e5)traePublico(alCambiar)});return}
  const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
  if(!db){PUB.estado='sin';alCambiar('pub');return}
  const falla=()=>{if(PUB.estado==='carga'){PUB.estado='sin';alCambiar('pub')}};
@@ -45,7 +46,7 @@ async function conecta(alCambiar){
   if(cambio)alCambiar('mio')},()=>nube('Guardado en este navegador. Tu cuenta no respondió.'));
 }
 
-const CAT={casa:['Casa','n'],cuentas:['Cuentas','n'],comida:['Comida','n'],transporte:['Transporte','n'],salud:['Salud','n'],educacion:['Educación','n'],familia:['Familia','n'],deliv:['Delivery y salidas','g'],subs:['Suscripciones','g'],ropa:['Ropa y compras','g'],gustos:['Gustos','g'],otros:['Otros','g']};
+const CAT={casa:['Casa','n'],cuentas:['Cuentas','n'],comida:['Comida','n'],transporte:['Transporte','n'],salud:['Salud','n'],educacion:['Educación','n'],familia:['Familia','n'],deliv:['Delivery y salidas','g'],subs:['Suscripciones','g'],ropa:['Ropa y compras','g'],gustos:['Gustos','g'],otros:['Otros','g'],dia:['Total del día','x']};
 const PALABRAS={casa:'arriendo dividendo gasto comun mueble ferreteria',cuentas:'luz agua gas internet celular plan telefono cuenta',comida:'super supermercado feria pan verdura lider jumbo unimarc tottus almuerzo colacion comida',transporte:'bencina metro micro bip uber taxi didi cabify peaje tag estacionamiento pasaje',salud:'farmacia remedio doctor medico dentista isapre terapia psicologo examen',educacion:'curso universidad colegio libro mensualidad',familia:'hijo jardin mama papa perro gato veterinario',deliv:'rappi pedidosya delivery restaurant cafe bar pizza sushi completo cerveza',subs:'netflix spotify suscripcion hbo disney prime icloud gimnasio gym',ropa:'ropa zapatillas polera shein falabella mercadolibre aliexpress temu',gustos:'cine juego concierto regalo steam entrada'};
 const plano=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function adivina(t){const w=plano(t).split(/[^a-z]+/);for(const c in PALABRAS)if(w.some(x=>x.length>2&&PALABRAS[c].split(' ').some(p=>x===p||x===p+'s')))return c;return 'otros'}
@@ -63,7 +64,10 @@ const CARA=1.2; // % mensual desde el que una deuda se considera cara
 function cuentas(mes=mesISO()){
  const suma=a=>a.reduce((s,x)=>s+(+x.m||0),0),movs=DB.lista('mov-'+mes,'m'),fijos=DB.lista('dinero','fijo'),deudas=DB.lista('dinero','deu'),act=DB.lista('dinero','act'),metas=DB.lista('dinero','meta');
  const ing=suma(fijos.filter(f=>f.t==='i'))+suma(movs.filter(x=>x.t==='i')),fg=fijos.filter(f=>f.t==='g'&&!f.est),est=fijos.filter(f=>f.t==='g'&&f.est),fij=suma(fg),cuotas=deudas.reduce((s,d)=>s+(d.s>0?+d.p||0:0),0),gm=movs.filter(x=>x.t==='g'),vari=suma(gm),ahorro=+DB.get('dinero','conf-ahorro',0);
- const prev=suma(DB.lista('mov-'+mesMas(mes,-1),'m').filter(x=>x.t==='g')),real={};gm.forEach(x=>{const c=CAT[x.c]?x.c:'otros';real[c]=(real[c]||0)+x.m});const pasado=mes<mesISO(),day={...real};if(!pasado)est.forEach(x=>{day[x.c]=Math.max(real[x.c]||0,x.m)});const varRef=pasado?vari:Math.max(est.length?0:prev,Object.values(day).reduce((a,x)=>a+x,0));
+ const prev=suma(DB.lista('mov-'+mesMas(mes,-1),'m').filter(x=>x.t==='g')),real={};gm.forEach(x=>{const c=CAT[x.c]?x.c:'otros';real[c]=(real[c]||0)+x.m});const pasado=mes<mesISO(),day={...real};if(!pasado)est.forEach(x=>{day[x.c]=Math.max(real[x.c]||0,x.m)});
+ // El total del día no tiene categoría: primero ocupa lo que quedaba del presupuesto.
+ if(!pasado&&est.length&&day.dia){const cupo=est.reduce((a,x)=>a+day[x.c]-(real[x.c]||0),0);day.dia=Math.max(0,day.dia-cupo);if(!day.dia)delete day.dia}
+ const varRef=pasado?vari:Math.max(est.length?0:prev,Object.values(day).reduce((a,x)=>a+x,0));
  const hoy=new Date(),dias=mes===mesISO()?new Date(hoy.getFullYear(),hoy.getMonth()+1,0).getDate()-hoy.getDate()+1:1;
  const libre=ing-fij-cuotas-ahorro-vari,margen=ing-fij-cuotas-varRef;
  const nec=suma(fg.filter(f=>(CAT[f.c]||CAT.otros)[1]==='n'))+Object.entries(day).filter(([k])=>CAT[k][1]==='n').reduce((a,x)=>a+x[1],0),esencial=nec+cuotas;
