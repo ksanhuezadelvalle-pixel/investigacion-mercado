@@ -1,9 +1,10 @@
-const NAV=[['hoy','Hoy'],['dinero','Mi plata'],['invertir','Invertir'],['curso','Aprender']];
+const NAV=[['hoy','Hoy'],['dinero','Mi dinero'],['invertir','Invertir'],['curso','Aprender']];
 let vista='hoy';
 function render(){if(vista==='leccion')return;$('#app').innerHTML=V[vista]();enfoca();$('.pie').hidden=vista!=='hoy'||!!parte;
  if(vista==='dinero'&&$('#sal-deudas'))activaCalc('deudas',$('#app'));
  if(vista==='invertir')pintaMezcla();
  if(vista==='plan')pintaPlan();
+ if(vista==='dinero')pintaServ();
  if(vista==='estudio')pintaEstudio();
  if(vista==='futuro'){pintaFuturo();['libertad','minimo','inflacion'].forEach(i=>activaCalc(i,$('#app')))}}
 function ruta(p=0){const h=location.hash.slice(1),m=h.match(/^leccion-(\d+)-(\d+)$/);if(m&&MUNDOS[m[1]-1]?.l[m[2]-1]){vista='leccion';abre(m[1]-1,m[2]-1,p)}else{L=null;const antes=vista;parte='';const q=h.match(/^(caso|clase)-(\d+)$/);if(q&&q[1]==='caso'&&CASOS[q[2]-1]){CS={i:q[2]-1,p:0};vista='caso'}else if(q&&q[1]==='clase'&&CLASES[q[2]-1]){CL=q[2]-1;vista='clase'}else{const s=h.match(/^([a-z]+)-([a-z]+)$/);if(s&&PARTES[s[1]]?.f[s[2]]){vista=s[1];parte=s[2]}else vista=['caso','clase'].includes(h)||!V[h]?'hoy':h}if(vista==='repaso')RP=null;if(vista==='dinero'&&antes!=='dinero')mesVer=mesISO();render();scrollTo(0,0)}

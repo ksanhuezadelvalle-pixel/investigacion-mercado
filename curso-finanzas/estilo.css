@@ -77,3 +77,4 @@ blockquote{margin:0 0 16px;font-size:20px;line-height:1.5;overflow-wrap:anywhere
 #nav svg{display:block;width:24px;height:24px;margin:0 auto 1px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#nav a{line-height:1.15;text-align:center}@media(max-width:800px){#nav a{padding:7px 2px}#app{padding-bottom:12px}}
 .nota details{border:0}.nota summary{font-size:16px;padding:8px 0;text-decoration:underline}.hero .lista>li{border-color:color-mix(in srgb,var(--ink) 25%,transparent)}
 .rapido button{flex:none}.rapido input,.rapido textarea{flex:1}
+.servs{display:grid;gap:14px;margin:18px 0 8px}.servs>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}.servs .chk{min-height:46px;margin:0}.hist{font-size:15px}.hist th,.hist td{padding:9px 6px 9px 0}

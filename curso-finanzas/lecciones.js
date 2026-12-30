@@ -28,7 +28,7 @@ const MUNDOS = [
   {t:'sort',h:'¿Deseo o meta?',cats:['Deseo','Meta'],it:[['Quiero ser rico',0,'¿Cuánto es rico? ¿Cuándo?'],['Juntar {600} para el 30 de junio',1,'Número y fecha. Listo.'],['Ahorrar más',0,'Si ahorras una moneda, ¿ya cumpliste?'],['Pagar la tarjeta en 5 meses, {80} al mes',1,'Se puede revisar cada mes.']]},
   {t:'calc',id:'meta',h:'Arma tu primera meta',p:'Elige algo que puedas lograr en 3 meses o menos. Las metas cortas dan victoria rápida.'},
   {t:'q',q:'Tu meta sale a {200} al mes y solo te sobran {100}. ¿Qué haces?',o:['La abandono, no sirvo para esto','Alargo el plazo o achico el monto','Pido un préstamo para cumplirla'],r:1,w:'La meta se ajusta a tu vida. Ajustar no es fracasar.'}],
-  m:['Crea tu primera meta en “Mi plata”, con monto y fecha.',3]},
+  m:['Crea tu primera meta en “Mi dinero”, con monto y fecha.',3]},
  { n:'Decide antes de que llegue la plata', c:[
   {t:'i',h:'El día que entra la plata, todo parece posible',p:'<p>Compras algo, pagas, prestas, sales a comer. Al tercer día no sabes qué pasó.</p><p>La solución es decidir <b>antes</b>, cuando la cuenta todavía está vacía: “<b>Si</b> entra la plata, <b>entonces</b> primero paso {50} a mi ahorro”.</p>'},
   {t:'i',h:'Tres reglas que puedes copiar',p:'<p><b>Si</b> algo cuesta más de {50}, <b>entonces</b> espero un día.</p><p><b>Si</b> me piden plata prestada, <b>entonces</b> digo “déjame revisar y te aviso”.</p><p><b>Si</b> me llega un pago extra, <b>entonces</b> guardo la mitad.</p>'},
@@ -134,7 +134,7 @@ const MUNDOS = [
   {t:'calc',id:'deudas',h:'Compara con tus deudas',p:'Usa las de ejemplo o pon las tuyas. Deja en cero las que no uses.'},
   {t:'i',h:'¿Cuál te conviene?',p:'<p>La avalancha ahorra más. Pero a mucha gente <b>tachar una deuda entera</b> le da energía para seguir.</p><p>Compara las dos en la calculadora anterior. Si la diferencia es chica, elige la que sí vas a terminar.</p>'},
   {t:'q',q:'Terminaste de pagar la deuda chica, que te costaba {40} al mes. ¿Qué haces con esos {40}?',o:['Los sumo al pago de la siguiente deuda','Los gasto, me lo merezco para siempre','Saco una tarjeta nueva'],r:0,w:'Así crece la bola. Celebra una vez con algo chico y sigue rodando.'}],
-  m:['Agrega tus deudas en “Mi plata”, en “Ahorros y deudas”: a quién, cuánto y tasa.',8]},
+  m:['Agrega tus deudas en “Mi dinero”, en “Ahorros y deudas”: a quién, cuánto y tasa.',8]},
  { n:'Si la deuda te supera', c:[
   {t:'i',h:'Hablar temprano sale más barato',p:'<p>Si no vas a poder pagar, <b>llama antes</b> de atrasarte. Pide bajar la tasa, alargar el plazo o un convenio.</p><p>Esconder los sobres no detiene los intereses. Una llamada incómoda de 15 minutos, a veces sí.</p>'},
   {t:'guion',h:'Tu guion para llamar',p:'Léelo tal cual. No hay que improvisar.',x:'Hola, soy cliente y quiero ponerme al día. Con mi situación actual puedo pagar ____ al mes. ¿Qué alternativas tienen para bajar la tasa o reorganizar la deuda? ¿Me pueden enviar la propuesta por escrito, con el costo total, antes de aceptar?'},

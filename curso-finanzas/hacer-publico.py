@@ -10,6 +10,7 @@ for n,f in zip(['mercado','radar','senales','universo'],sys.argv[2:6]): o[n]=[d 
 o['senales'].pop('nombre',None)
 if not o['noticias'] or not all(o[k].get('items') or o[k].get('ind') for k in list(o)[1:]): sys.exit('Falta contenido: no se escribió nada')
 t=json.dumps(o,ensure_ascii=False,separators=(',',':'))
+t=re.sub('“(Mi plata|Dinero)”','“Mi dinero”',t)
 m=re.search(r'kathy|@[a-z]+\.|data/users|LUCA1',t,re.I)
 if m: sys.exit('Hay algo personal, no se escribió nada: '+m[0])
 pathlib.Path(__file__).with_name('publico.json').write_text(t,encoding='utf-8')

@@ -53,7 +53,7 @@ function hallazgos(d){const c=d.c,h=[];
  const g=Object.entries(c.cat).filter(([k])=>CAT[k][1]==='g').sort((a,b)=>b[1]-a[1])[0];if(g&&g[1]>c.ing*.05){const q=g[1]*.25,r=Math.pow(1.04,1/12)-1,f=q*(Math.pow(1+r,60)-1)/r;h.push([40,`${CAT[g[0]][0]} es tu gusto más grande: ${plata(g[1])}`,`Bajarlo un cuarto libera ${plata(q)} al mes. Invertido 5 años a 4% real serían ${plata(f)}.`,'Si lo disfrutas de verdad, déjalo y recorta otro. Aquí mandas tú.'])}
  if(c.liq>c.esencial*(d.mm+3)&&c.esencial)h.push([50,'Tienes plata quieta de más',`Sobre tu fondo de ${d.mm} meses hay ${plata(c.liq-c.esencial*d.mm)} perdiendo contra la inflación.`,'Decide cuándo la usarás y elige la mezcla en “Invertir”.']);
  if(c.margen>0&&!c.caras.length&&c.liq>=c.esencial*d.mm&&!c.inv)h.push([70,'Ya puedes invertir y todavía no partes',`Tu base está lista y te sobran ${plata(c.margen)} al mes.`,'Programa un aporte automático pequeño a un fondo amplio. Aprende con monto chico.']);
- if(!c.ahorro&&c.margen>0)h.push([45,'Tu ahorro depende de que te acuerdes',`Te sobran ${plata(c.margen)} y no hay monto automático definido.`,'Define tu ahorro en “Mi plata” y programa la transferencia el día de pago.']);
+ if(!c.ahorro&&c.margen>0)h.push([45,'Tu ahorro depende de que te acuerdes',`Te sobran ${plata(c.margen)} y no hay monto automático definido.`,'Define tu ahorro en “Mi dinero” y programa la transferencia el día de pago.']);
  return h.sort((a,b)=>b[0]-a[0]).slice(0,3)}
 
 function lineas(g,tip,ser,ejeX){const W=g.clientWidth||320,H=320,T=24,B=28,all=ser.flatMap(s=>s.v),n=ser[0].v.length-1,mx=Math.max(...all,1),mn=Math.min(...all,0),X=i=>8+i/n*(W-16),Y=z=>T+(mx-z)/(mx-mn||1)*(H-T-B);

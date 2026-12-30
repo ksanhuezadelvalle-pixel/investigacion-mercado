@@ -62,7 +62,7 @@ function leeRapido(s){
 
 const CARA=1.2; // % mensual desde el que una deuda se considera cara
 function cuentas(mes=mesISO()){
- const suma=a=>a.reduce((s,x)=>s+(+x.m||0),0),movs=DB.lista('mov-'+mes,'m'),fijos=DB.lista('dinero','fijo'),deudas=DB.lista('dinero','deu'),act=DB.lista('dinero','act'),metas=DB.lista('dinero','meta');
+ const suma=a=>a.reduce((s,x)=>s+(+x.m||0),0),movs=DB.lista('mov-'+mes,'m'),fijos=conServicios(DB.lista('dinero','fijo'),mes),deudas=DB.lista('dinero','deu'),act=DB.lista('dinero','act'),metas=DB.lista('dinero','meta');
  const ing=suma(fijos.filter(f=>f.t==='i'))+suma(movs.filter(x=>x.t==='i')),fg=fijos.filter(f=>f.t==='g'&&!f.est),est=fijos.filter(f=>f.t==='g'&&f.est),fij=suma(fg),cuotas=deudas.reduce((s,d)=>s+(d.s>0?+d.p||0:0),0),gm=movs.filter(x=>x.t==='g'),vari=suma(gm),ahorro=+DB.get('dinero','conf-ahorro',0);
  const prev=suma(DB.lista('mov-'+mesMas(mes,-1),'m').filter(x=>x.t==='g')),real={};gm.forEach(x=>{const c=CAT[x.c]?x.c:'otros';real[c]=(real[c]||0)+x.m});const pasado=mes<mesISO(),day={...real};if(!pasado)est.forEach(x=>{day[x.c]=Math.max(real[x.c]||0,x.m)});
  // El total del día no tiene categoría: primero ocupa lo que quedaba del presupuesto.
