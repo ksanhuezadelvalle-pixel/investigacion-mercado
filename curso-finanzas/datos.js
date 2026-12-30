@@ -75,10 +75,10 @@ function jugadas(c){
  const mini=c.esencial/2,mm=mesesMeta(),full=c.esencial*mm,cap=Math.max(c.margen,0),meses=f=>cap>0?`Con los ${plata(cap)} que te sobran al mes, tardas cerca de ${Math.ceil(f/cap)} ${Math.ceil(f/cap)===1?'mes':'meses'}.`:'Primero necesitas que te sobre algo al mes.';
  const cara=[...c.caras].sort((a,b)=>b.r-a.r)[0];
  const l=[['Sacar la foto',c.ing>0&&!faltaForm(c),'Anota tus ingresos y gastos fijos. Aproximado sirve.','#dinero'],
- ['Que sobre plata',c.margen>0,c.ing?`Hoy te faltan ${plata(-c.margen)} al mes. Busca el gasto más grande que puedas cambiar, o un ingreso extra.`:'Se calcula cuando tengas la foto.','#dinero'],
- ['Mini fondo de emergencia',c.esencial>0&&c.liq>=mini,`Junta ${plata(mini)}, medio mes de gastos esenciales. ${meses(mini-c.liq)}`,'#dinero'],
- ['Eliminar deudas caras',c.ing>0&&!c.caras.length,cara?`Paga los mínimos y manda todo lo extra a “${cara.n}”: cobra ${dec(cara.r,2)}% al mes.`:'Agrega tus deudas para saber cuál va primero.','#dinero'],
- [`Fondo de ${mm} meses`,c.esencial>0&&c.liq>=full,`Tu número es ${plata(full)}. ${meses(full-c.liq)}`,'#dinero'],
+ ['Que sobre plata',c.margen>0,c.ing?`Hoy te faltan ${plata(-c.margen)} al mes. Busca el gasto más grande que puedas cambiar, o un ingreso extra.`:'Se calcula cuando tengas la foto.','#dinero-gastos'],
+ ['Mini fondo de emergencia',c.esencial>0&&c.liq>=mini,`Junta ${plata(mini)}, medio mes de gastos esenciales. ${meses(mini-c.liq)}`,'#dinero-deudas'],
+ ['Eliminar deudas caras',c.ing>0&&!c.caras.length,cara?`Paga los mínimos y manda todo lo extra a “${cara.n}”: cobra ${dec(cara.r,2)}% al mes.`:'Agrega tus deudas para saber cuál va primero.','#dinero-deudas'],
+ [`Fondo de ${mm} meses`,c.esencial>0&&c.liq>=full,`Tu número es ${plata(full)}. ${meses(full-c.liq)}`,'#dinero-deudas'],
  ['Invertir por plazo',c.inv>0,'Elige cuándo usarás la plata y parte con un aporte automático pequeño.','#invertir'],
  ['Hacer crecer los activos',c.inv>0&&c.gasto>0&&c.inv>=c.gasto*12,`Siguiente estación: un año de gastos invertido, ${plata(c.gasto*12)}.`,'#futuro']];
  const ahora=l.findIndex(x=>!x[1]);return{l,ahora}}
