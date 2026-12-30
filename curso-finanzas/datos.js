@@ -46,7 +46,7 @@ async function conecta(alCambiar){
   if(cambio)alCambiar('mio')},()=>nube('Guardado en este navegador. Tu cuenta no respondió.'));
 }
 
-const CAT={casa:['Casa','n'],cuentas:['Cuentas','n'],comida:['Comida','n'],transporte:['Transporte','n'],salud:['Salud','n'],educacion:['Educación','n'],familia:['Familia','n'],deliv:['Delivery y salidas','g'],subs:['Suscripciones','g'],ropa:['Ropa y compras','g'],gustos:['Gustos','g'],otros:['Otros','g'],dia:['Total del día','x']};
+const CAT={casa:['Casa','n'],cuentas:['Cuentas','n'],comida:['Comida','n'],transporte:['Transporte','n'],salud:['Salud','n'],educacion:['Cursos y libros','n'],familia:['Familia','n'],deliv:['Delivery y salidas','g'],subs:['Suscripciones','g'],ropa:['Ropa y compras','g'],gustos:['Gustos','g'],otros:['Otros','g'],dia:['Total del día','x']};
 const PALABRAS={casa:'arriendo dividendo gasto comun mueble ferreteria',cuentas:'luz agua gas internet celular plan telefono cuenta',comida:'super supermercado feria pan verdura lider jumbo unimarc tottus almuerzo colacion comida',transporte:'bencina metro micro bip uber taxi didi cabify peaje tag estacionamiento pasaje',salud:'farmacia remedio doctor medico dentista isapre terapia psicologo examen',educacion:'curso universidad colegio libro mensualidad',familia:'hijo jardin mama papa perro gato veterinario',deliv:'rappi pedidosya delivery restaurant cafe bar pizza sushi completo cerveza helado hamburguesa mcdonalds golosina dulce papas parque paseo',subs:'netflix spotify suscripcion hbo disney prime icloud gimnasio gym',ropa:'ropa zapatillas polera shein falabella mercadolibre aliexpress temu',gustos:'cine juego concierto regalo steam entrada'};
 const plano=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 function adivina(t){const w=plano(t).split(/[^a-z]+/);for(const c in PALABRAS)if(w.some(x=>x.length>2&&PALABRAS[c].split(' ').some(p=>x===p||x===p+'s')))return c;return 'otros'}
@@ -73,9 +73,9 @@ function cuentas(mes=mesPlan()){
  const hoy=new Date(),dias=mes===mesISO()?new Date(hoy.getFullYear(),hoy.getMonth()+1,0).getDate()-hoy.getDate()+1:1;
  const libre=ing-fij-cuotas-ahorro-vari,margen=ing-fij-cuotas-varRef;
  const nec=suma(fg.filter(f=>(CAT[f.c]||CAT.otros)[1]==='n'))+Object.entries(day).filter(([k])=>CAT[k][1]==='n').reduce((a,x)=>a+x[1],0),esencial=nec+cuotas;
- const liq=suma(act.filter(a=>a.k==='liq')),inv=suma(act.filter(a=>a.k==='inv')),bien=suma(act.filter(a=>a.k==='cosa')),debe=deudas.reduce((s,d)=>s+(+d.s||0),0);
+ const liq=suma(act.filter(a=>a.k==='liq'&&!BOLSAS.includes(a.n))),bolsas=suma(act.filter(a=>a.k==='liq'&&BOLSAS.includes(a.n))),inv=suma(act.filter(a=>a.k==='inv')),bien=suma(act.filter(a=>a.k==='cosa')),debe=deudas.reduce((s,d)=>s+(+d.s||0),0);
  const cat={...day},catR={...real};fg.forEach(x=>{const c=CAT[x.c]?x.c:'otros';cat[c]=(cat[c]||0)+x.m;catR[c]=(catR[c]||0)+x.m});
- return{movs,fijos,deudas,act,metas,ing,fij,cuotas,vari,varRef,ahorro,libre,dias,margen,esencial,liq,inv,bien,debe,neto:liq+inv+bien-debe,cat,catR,est,real,gasto:fij+cuotas+varRef,caras:deudas.filter(d=>d.s>0&&d.r>=CARA)}}
+ return{movs,fijos,deudas,act,metas,ing,fij,cuotas,vari,varRef,ahorro,libre,dias,margen,esencial,liq,inv,bien,debe,neto:liq+bolsas+inv+bien-debe,cat,catR,est,real,gasto:fij+cuotas+varRef,caras:deudas.filter(d=>d.s>0&&d.r>=CARA)}}
 
 function jugadas(c){
  const mini=c.esencial/2,mm=mesesMeta(),full=c.esencial*mm,cap=Math.max(c.margen,0),meses=f=>cap>0?`Con los ${plata(cap)} que te sobran al mes, tardas cerca de ${Math.ceil(f/cap)} ${Math.ceil(f/cap)===1?'mes':'meses'}.`:'Primero necesitas que te sobre algo al mes.';

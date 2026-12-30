@@ -1,6 +1,6 @@
 const NAV=[['hoy','Hoy'],['dinero','Mi dinero'],['invertir','Invertir'],['curso','Aprender']];
 let vista='hoy';
-function render(){if(vista==='leccion')return;$('#app').innerHTML=V[vista]();enfoca();$('.pie').hidden=vista!=='hoy'||!!parte;
+function render(){if(vista==='leccion')return;if(['hoy','dinero'].includes(vista))marcaInicio();$('#app').innerHTML=V[vista]();enfoca();$('.pie').hidden=vista!=='hoy'||!!parte;
  if(vista==='dinero'&&$('#sal-deudas'))activaCalc('deudas',$('#app'));
  if(vista==='invertir')pintaMezcla();
  if(vista==='plan')pintaPlan();
