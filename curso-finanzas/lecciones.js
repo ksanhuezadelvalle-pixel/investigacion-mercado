@@ -2,12 +2,12 @@
 // Tarjetas: i idea · mito verdadero/falso · sort clasificar · q pregunta · calc calculadora · w escribir. La misión (m) siempre va al final.
 const MUNDOS = [
 { n:'Tu cabeza y la plata', premio:'gafas', pn:'Lentes para ver claro', libros:'La psicología del dinero · Hábitos atómicos · Los secretos de la mente millonaria', l:[
- { n:'No eres malo para la plata', c:[
-  {t:'i',h:'Manejar plata es más conducta que matemática',p:'<p>Ronald Read fue mecánico y conserje en Vermont. Al morir, en 2014, dejó cerca de <b>8 millones de dólares</b>.</p><p>No heredó ni ganó la lotería. Gastó menos de lo que ganaba, compró acciones de empresas sólidas y esperó décadas.</p>'},
-  {t:'i',h:'¿Y los que saben mucho?',p:'<p>Morgan Housel abre <i>La psicología del dinero</i> con ese conserje y, al lado, un ejecutivo con estudios de élite que se endeudó hasta quebrar.</p><p>La diferencia fue el comportamiento. Buena noticia: el comportamiento se <b>diseña</b>.</p>'},
-  {t:'mito',h:'¿Verdadero o falso?',it:[['Para ordenar mis finanzas tengo que ser bueno en matemática.',0,'Con sumar, restar y una calculadora te alcanza. Este curso trae las calculadoras.'],['Dos personas con el mismo sueldo pueden terminar muy distinto.',1,'Sí. Importa cuánto queda y qué haces con eso, no solo cuánto entra.'],['Si nadie me enseñó, ya es tarde.',0,'Hoy es el momento más temprano que te queda. Sirve.']]},
-  {t:'q',q:'¿Qué hizo rico al conserje?',o:['Acertó una inversión secreta','Constancia durante muchísimo tiempo','Un sueldo altísimo'],r:1,w:'Aburrido, repetido y largo. Esa es casi toda la receta.'}],
-  m:['Abre la app de tu banco y mira tu saldo. Solo mirar. No arregles nada.',1]},
+ { n:'Tu saldo te engaña', c:[
+  {t:'i',h:'Lo que ves en el banco no es todo tuyo',p:'<p>Llega tu ingreso y ves <b>{1000}</b>. Parece harto.</p><p>Pero una parte ya tiene dueño: arriendo, luz, súper y cuotas. Si eso suma {800}, tuyos de verdad son <b>{200}</b>.</p>'},
+  {t:'i',h:'La cuenta que lo ordena todo',p:'<p>Son tres pasos:</p><p><b>Lo que tengo</b><br>− <b>lo que falta pagar</b><br>÷ <b>los días hasta tu próximo ingreso</b></p><p>Con {200} para 20 días, son {10} al día. Esa es la idea del número grande que ves en “Hoy”.</p>'},
+  {t:'sort',h:'¿Ya tiene dueño o es libre?',cats:['Tiene dueño','Libre'],it:[['La cuenta de la luz que vence el viernes',0,'La vas a pagar sí o sí. Réstala desde ya.'],['La cuota de algo que compraste hace 3 meses',0,'Lo compraste antes, pero lo pagas con la plata de ahora.'],['Lo que queda después de pagar y guardar',1,'Esto sí lo puedes gastar tranquila, sin culpa.'],['El súper que pagarás el próximo mes',0,'Todavía no sale de tu cuenta, pero ya lo debes.']]},
+  {t:'q',q:'Tienes {300}. Debes pagar {200} esta semana y faltan 10 días para tu próximo ingreso. ¿Cuánto puedes gastar al día?',o:['{30}','{10}','{300}'],r:1,w:'{300} menos {200} son {100}. En 10 días, {10} diarios.'}],
+  m:['Abre “Hoy” y revisa si falta anotar un pago que venga pronto.',2]},
  { n:'Sistema gana a fuerza de voluntad', c:[
   {t:'i',h:'Tu cerebro funciona con interés, no con importancia',p:'<p>Con TDAH, lo urgente y lo entretenido arrancan solos. Lo importante pero aburrido (pagar cuentas, revisar la tarjeta) se queda en “después”.</p><p>No es flojera. Por eso el plan de este curso <b>no depende de acordarte</b>.</p>'},
   {t:'i',h:'El “impuesto TDAH”',p:'<p>Así le dicen a la plata que se va por olvidos: multas, intereses por atraso, suscripciones que no usas, comida que se vence, cosas que compras dos veces.</p><p>En un estudio de 2019, adultos con TDAH reportaron más compras impulsivas, más deudas y menos cuentas de ahorro que el grupo de comparación. No estás solo en esto.</p>'},
