@@ -7,7 +7,7 @@ function diagnostico(){
  const c=cuentas(),hay=c.ing>0&&!faltaForm(c),mm=mesesMeta(),col=c.esencial?c.liq/c.esencial:0,mr=c.margen/Math.max(1,c.ing),dr=c.cuotas/Math.max(1,c.ing),cr=(c.cat.casa||0)/Math.max(1,c.ing),ir=c.inv/Math.max(1,c.gasto*12),pr=PROT.filter(p=>conf('prot-'+p[0])).length;
  const L0=MUNDOS.flatMap((m,i)=>m.l.map((_,l)=>hecha(i,l)));
  const a=[
- ['Flujo mensual',lim(mr/.2*100),`${dec(mr*100,0)}% de tu ingreso queda libre`,'Referencia: 20% o más','#dinero-mes'],
+ ['Flujo mensual',lim(mr/.2*100),`${dec(mr*100,0)}% de tu ingreso queda libre`,'Referencia: 20% o más','#dinero'],
  ['Colchón',lim(col/mm*100),`${dec(col)} meses de gastos esenciales`,`Tu referencia: ${mm} meses`,'#dinero-deudas'],
  ['Deudas',lim(100-dr/.4*100-(c.caras.length?25:0)),c.debe?`Las cuotas se llevan ${dec(dr*100,0)}% del ingreso${c.caras.length?', con deuda cara':''}`:'Sin deudas registradas','Referencia: bajo 15% y sin deuda cara','#dinero-deudas'],
  ['Vivienda',lim(100-(cr-.25)/.25*100),`${dec(cr*100,0)}% del ingreso`,'Referencia: hasta 30%','#dinero-gastos'],
